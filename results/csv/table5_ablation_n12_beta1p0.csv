@@ -1,0 +1,11 @@
+model_key,model,n_instances,exact_s_half,traceless_basis,unrefined_cor1,traceless_norm,scalable_zfree,shifted_c_beta,median_ratio_s_half
+TFIM,1D Critical TFIM,1,0.5359,5.000,2.0000,2.0000,1.0000,0.6985,1.304
+XYZ_Field,1D Chaotic XYZ+Field,1,1.1748,11.500,4.6000,4.6000,2.3498,1.7257,1.469
+Ladder_2D,2D Heisenberg Ladder (2x6),1,1.8480,18.000,7.2000,7.2000,3.6022,2.8398,1.537
+Grid_3x4,2D Heisenberg Grid (3x4),1,2.6505,27.000,10.8000,10.8000,5.4024,4.3154,1.628
+Rydberg,1D Rydberg Array,1,0.2868,2.500,4.0000,1.0000,0.5245,0.4631,1.615
+Cluster_3Local,3-Local Cluster-Ising,1,0.9877,9.750,3.5878,3.2757,1.6378,1.0674,1.081
+Dipolar_1r3,1D Long-Range Dipolar (1/r^3),1,0.6490,7.603,3.0413,3.0413,1.5206,1.0092,1.555
+MBL_Heisenberg,Disordered Heisenberg (30 samples),30,0.7457,8.000,3.2000,3.2000,1.5848,1.3070,1.704
+Tree,Weighted Tree (30 samples),30,0.5061,4.944,1.9776,1.9776,0.9775,0.8184,1.596
+3Reg_Expander,Random 3-Regular (30 samples),30,2.0011,21.322,7.9410,7.9410,4.2170,3.4589,1.742

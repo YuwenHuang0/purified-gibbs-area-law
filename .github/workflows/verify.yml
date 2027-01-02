@@ -1,0 +1,86 @@
+name: Lean 4 & Data Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-data:
+    name: Pytest, CSV/PGF Parity & Live Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run pytest verification suite
+        run: pytest -q
+
+      - name: Run standalone end-to-end verifier
+        run: python scripts/verify_results.py
+
+      - name: Verify CSV and PGFPlots exports match canonical archive (LF)
+        run: |
+          python scripts/export_csv_tables.py
+          python scripts/export_pgf_data.py
+          git diff --exit-code results/csv/ figures/data/
+
+  verify-lean:
+    name: Lean 4 Build & Axiom Audit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Lean build and Mathlib
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            lean/.lake
+          key: lean-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+
+      - name: Fetch Mathlib cache and build
+        run: |
+          lake exe cache get
+          lake build
+
+      - name: Run AxiomAudit.lean on all 255 public declarations
+        run: |
+          lake env lean PurifiedGibbs/AxiomAudit.lean > axiom_audit.log 2>&1
+          cat axiom_audit.log | tail -n 30
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          txt = Path("axiom_audit.log").read_text(encoding="utf-8")
+          diags = re.findall(r"^.*:\d+:\d+:\s*(?:error|warning):.*$", txt, re.M)
+          assert not diags, f"Lean diagnostics in AxiomAudit.lean: {diags}"
+          assert "sorryAx" not in txt, "sorryAx found in AxiomAudit.lean output"
+          matches = re.findall(r"^'(.+?)'\s+depends on axioms:\s*\[([^\]]*)\]", txt, re.M | re.S)
+          nodep = re.findall(r"^'(.+?)'\s+does not depend on any axioms", txt, re.M)
+          total = len(matches) + len(nodep)
+          assert total == 255, f"Expected 255 audited public declarations, got {total}"
+          for name, ax_raw in matches:
+              axioms = {x.strip() for x in re.split(r"[,\s]+", ax_raw) if x.strip()}
+              extra = axioms - allowed
+              assert not extra, f"Non-standard axioms {extra} in {name}"
+          print(f"Axiom audit OK: {total}/255 public declarations depend strictly on {sorted(allowed)} (or no axioms).")
+          PY

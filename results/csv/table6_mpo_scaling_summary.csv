@@ -1,0 +1,6 @@
+model_key,model,n_min,n_max,s_half_nmax,c_beta_nmax,zfree_nmax,chi_cut_nmax,elapsed_total_s_nmax,max_ed_err_s_half,max_ed_err_c_beta,max_ed_err_zfree
+TFIM,1D Critical TFIM,4,64,0.5359,0.6985,1.0000,13,3.08,1.014e-07,3.400e-08,0.000e+00
+XYZ_Field,1D Chaotic XYZ+Field,4,64,1.1713,1.7395,2.3578,96,123.27,1.297e-06,4.812e-07,6.777e-09
+Rydberg,1D Rydberg Array,6,64,0.2868,0.4631,0.5245,15,14.17,1.184e-07,3.617e-09,3.186e-11
+Cluster_3Local,3-Local Cluster-Ising,6,64,0.9877,1.0674,1.6378,45,104.88,3.124e-07,3.067e-09,0.000e+00
+Ladder_2D,2D Heisenberg Ladder,4,24,1.8414,2.8469,3.6020,128,528.65,2.678e-03,1.243e-05,1.564e-10

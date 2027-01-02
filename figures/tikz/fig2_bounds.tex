@@ -1,0 +1,81 @@
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=3 by 1,
+        horizontal sep=1.22cm,
+    },
+    f4p,
+    scale only axis,
+    width=4.72cm,
+    height=1.33cm,
+    xlabel style={yshift=2pt},
+    ylabel style={yshift=-2pt},
+    title style={yshift=0pt},
+]
+% --- Panel (a): Two-qubit Ising (C_beta tighter) ---
+\nextgroupplot[
+    xmin=0, xmax=3.0,
+    ymin=0, ymax=4.4,
+    ytick={0, 1, 2, 3, 4},
+    xlabel={Coupling $\beta \cdot \eta$},
+    ylabel={R\'enyi entropy, bound},
+    title={(a) Two-qubit Ising ($C_\beta$ tighter, $\alpha{=}\infty$)},
+    legend pos=north west,
+    legend style={xshift=1pt, yshift=2pt, font=\tiny, row sep=-2.2pt},
+    legend image post style={scale=0.68},
+]
+    \addplot[name path=a_spec, fred, dashed, line width=1.25pt] table[x=be, y=spec, col sep=comma] {figures/data/fig2_ab.csv};
+    \addlegendentry{Theorem~2 ($\beta \cdot \eta$)}
+    \addplot[name path=a_cbeta, fblue, solid, line width=1.35pt] table[x=be, y=cbeta_xx, col sep=comma] {figures/data/fig2_ab.csv};
+    \addlegendentry{Corollary~1 ($C_\beta$)}
+    \addplot[fblack, densely dotted, line width=1.25pt] table[x=be, y=sinf_xx, col sep=comma] {figures/data/fig2_ab.csv};
+    \addlegendentry{Exact $S_\infty$}
+    \addplot[fbluelt, fill opacity=0.15, forget plot] fill between[of=a_cbeta and a_spec];
+
+% --- Panel (b): Two-qubit Swap (spectral tighter) ---
+\nextgroupplot[
+    xmin=0, xmax=3.0,
+    ymin=0, ymax=5.6,
+    ytick={0, 2, 4},
+    xlabel={Coupling $\beta \cdot \eta$},
+    ylabel={R\'enyi entropy, bound},
+    title={(b) Two-qubit Swap (spectral, $\alpha{=}\infty$)},
+    legend pos=north west,
+    legend style={xshift=1pt, yshift=2pt, font=\tiny, row sep=-2.2pt},
+    legend image post style={scale=0.68},
+]
+    \addplot[name path=b_cbeta, fblue, solid, line width=1.35pt] table[x=be, y=cbeta_swap, col sep=comma] {figures/data/fig2_ab.csv};
+    \addlegendentry{Corollary~1 ($C_\beta$)}
+    \addplot[name path=b_spec, fred, dashed, line width=1.25pt] table[x=be, y=spec, col sep=comma] {figures/data/fig2_ab.csv};
+    \addlegendentry{Theorem~2 ($\beta \cdot \eta$)}
+    \addplot[fblack, densely dotted, line width=1.25pt] table[x=be, y=sinf_swap, col sep=comma] {figures/data/fig2_ab.csv};
+    \addlegendentry{Exact $S_\infty$}
+    \addplot[fredbg, fill opacity=0.70, forget plot] fill between[of=b_spec and b_cbeta];
+
+% --- Panel (c): Sharp alpha = 1/2 threshold (beta * eta = 2) ---
+\nextgroupplot[
+    xmin=0, xmax=152,
+    ymin=0, ymax=38.0,
+    xtick={0, 50, 100, 150},
+    ytick={0, 10, 20, 30},
+    xlabel={Number of qubit pairs $N$},
+    ylabel={R\'enyi entropy $S_\alpha$},
+    title={(c) Sharp $\alpha = 1/2$ threshold ($\beta \cdot \eta = 2$)},
+    legend columns=2,
+    legend pos=north west,
+    legend style={xshift=-2pt, yshift=3pt, column sep=3pt, row sep=-2.4pt, font=\tiny},
+    legend image post style={scale=0.62},
+]
+    \addplot[fred, solid, line width=1.35pt] table[x=N, y=a025, col sep=comma] {figures/data/fig2_c.csv};
+    \addlegendentry{$\alpha = 0.25$}
+    \addplot[fredlt, dashdotted, line width=1.35pt] table[x=N, y=a035, col sep=comma] {figures/data/fig2_c.csv};
+    \addlegendentry{$\alpha = 0.35$}
+    \addplot[fblue, solid, line width=1.35pt] table[x=N, y=a050, col sep=comma] {figures/data/fig2_c.csv};
+    \addlegendentry{$\alpha = 1/2$}
+    \addplot[fgreen, dashed, line width=1.45pt] table[x=N, y=a100, col sep=comma] {figures/data/fig2_c.csv};
+    \addlegendentry{$\alpha = 1$}
+    \addplot[only marks, mark=o, mark size=2.0pt, mark options={draw=fblue, fill=none, line width=0.95pt}] table[x=N, y=cbeta, col sep=comma] {figures/data/fig2_c_markers.csv};
+    \addlegendentry{Corollary~1 ($C_\beta = S_{1/2}$)}
+    \draw[fgraymid, densely dotted, line width=0.9pt] (axis cs:0, 2) -- (axis cs:152, 2);
+\end{groupplot}
+\end{tikzpicture}

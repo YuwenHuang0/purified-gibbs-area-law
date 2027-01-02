@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+title: "Rényi Entanglement Area Laws for Purified Gibbs States: Sharp Threshold and Upper Bounds"
+message: "If you use this code, dataset, or Lean 4 formal verification package, please cite the paper below."
+type: software
+authors:
+  - family-names: Shiu
+    given-names: Chun Hei Michael
+    email: shiuchm@student.ubc.ca
+    affiliation: "University of British Columbia"
+  - family-names: Huang
+    given-names: Yuwen
+    email: yuwen.huang@ieee.org
+    affiliation: "The Hong Kong University of Science and Technology (Guangzhou)"
+repository-code: "https://github.com/YuwenHuang0/purified-gibbs-area-law"
+url: "https://github.com/YuwenHuang0/purified-gibbs-area-law/blob/main/paper/shiu_huang_isit2027_long.pdf"
+identifiers:
+  - type: url
+    value: "https://arxiv.org/abs/2612.48681"
+    description: "arXiv preprint arXiv:2612.48681"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Rényi Entanglement Area Laws for Purified Gibbs States: Sharp Threshold and Upper Bounds"
+  authors:
+    - family-names: Shiu
+      given-names: Chun Hei Michael
+    - family-names: Huang
+      given-names: Yuwen
+  year: 2027
+  collection-title: "IEEE International Symposium on Information Theory (ISIT 2027), submitted"
+  identifiers:
+    - type: url
+      value: "https://arxiv.org/abs/2612.48681"
+      description: "arXiv preprint arXiv:2612.48681"
+  url: "https://github.com/YuwenHuang0/purified-gibbs-area-law/blob/main/paper/shiu_huang_isit2027_long.pdf"

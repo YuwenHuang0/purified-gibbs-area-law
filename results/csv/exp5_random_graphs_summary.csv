@@ -1,0 +1,7 @@
+topology_key,topology,n_instances,exact_s_half_mean,ours_s_half_mean,basis_s_half_mean,median_ratio_ours,median_ratio_basis,n_ours_gt_vol,n_basis_gt_vol
+1D_Chain,1D Chain,100,0.5322,0.9459,5.9067,1.6241,9.7142,0,34
+2D_Grid,2D Grid,100,0.9948,1.8211,11.0171,1.5608,9.3128,0,79
+Tree,Tree,100,0.5114,0.9122,5.6655,1.5698,9.3501,0,30
+3Reg_Expander,Random 3-Regular,100,1.7762,3.8338,23.1744,1.9776,11.4781,10,93
+Erdos_Renyi,Erdos-Renyi,100,2.3066,6.8962,42.3233,2.6673,16.0227,44,100
+Global_500,All 500 Random Graphs,500,1.2242,2.8818,17.6174,1.8155,11.0599,54,336

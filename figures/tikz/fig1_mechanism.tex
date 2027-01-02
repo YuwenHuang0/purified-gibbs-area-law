@@ -1,0 +1,178 @@
+\begin{tikzpicture}[
+    font=\footnotesize,
+    >=Stealth,
+    vopen/.style={circle, draw=fblack, fill=white, line width=0.8pt, inner sep=0pt, minimum size=4.4pt},
+    vcut/.style={circle, draw=fred, fill=fred, inner sep=0pt, minimum size=5.4pt},
+    qfillB/.style={circle, draw=fblue, fill=fblue, inner sep=0pt, minimum size=4.4pt},
+    qfillG/.style={circle, draw=fgreendk, fill=fgreendk, inner sep=0pt, minimum size=4.4pt},
+    qholB/.style={circle, draw=fblue, fill=white, line width=0.85pt, inner sep=0pt, minimum size=4.4pt},
+    qholG/.style={circle, draw=fgreendk, fill=white, line width=0.85pt, inner sep=0pt, minimum size=4.4pt}
+]
+% =========================================================
+% Panel (a): Interaction graph and bipartition
+% =========================================================
+\begin{scope}[xshift=2.76cm, yshift=1.18cm]
+    \node[font=\footnotesize] at (0, 1.24) {(a) Factor graph and bipartition};
+
+    % Region boxes L and R
+    \draw[rounded corners=3pt, fill=fbluebg, draw=fbluelt, line width=0.75pt] (-2.58, -0.46) rectangle (-0.36, 0.72);
+    \draw[rounded corners=3pt, fill=fgreenbg, draw=fgreendk!80, line width=0.75pt] (0.36, -0.46) rectangle (2.58, 0.72);
+    \node[font=\scriptsize\bfseries, text=fblue] at (-1.47, 0.61) {$L$};
+    \node[font=\scriptsize\bfseries, text=fgreendk] at (1.47, 0.61) {$R$};
+
+    % Horizontal chain segments with ellipsis gaps
+    \draw[fblack, line width=0.95pt] (-2.42, -0.02) -- (-1.62, -0.02);
+    \node[font=\scriptsize, text=fgraydk] at (-1.40, -0.02) {$\cdots$};
+    \draw[fblack, line width=0.95pt] (-1.18, -0.02) -- (1.18, -0.02);
+    \node[font=\scriptsize, text=fgraydk] at (1.40, -0.02) {$\cdots$};
+    \draw[fblack, line width=0.95pt] (1.62, -0.02) -- (2.42, -0.02);
+
+    % Transverse-field stems (-g X_i)
+    \foreach \x in {-2.14, -0.78, 0.78, 2.14} {
+        \draw[fblack, line width=0.75pt] (\x, -0.02) -- (\x, 0.28);
+        \node[vopen] at (\x, 0.28) {};
+    }
+    % Internal ZZ vertices
+    \foreach \x in {-1.78, -1.04, 1.04, 1.78} {
+        \node[vopen] at (\x, -0.02) {};
+    }
+
+    % Single clean annotation for -g X_i
+    \node[font=\scriptsize, text=fgraydk] (gx) at (-1.30, 0.36) {$-g \cdot \bm{X}_i$};
+    \draw[->, fgraydk, line width=0.5pt] (gx.west) -- (-2.01, 0.30);
+
+    % Qubit indices below chain
+    \node[font=\scriptsize, text=fblue] at (-2.14, -0.26) {$1$};
+    \node[font=\scriptsize, text=fblue] at (-0.78, -0.26) {$r$};
+    \node[font=\scriptsize, text=fgreendk] at (0.78, -0.26) {$r{+}1$};
+    \node[font=\scriptsize, text=fgreendk] at (2.14, -0.26) {$n$};
+
+    % Dashed bipartition cut and crossing vertex V
+    \draw[fred, densely dashed, line width=0.9pt] (0, -0.52) -- (0, 0.79);
+    \node[vcut] at (0, -0.02) {};
+    \node[font=\scriptsize, text=fred] at (0, 0.94) {$\bm{V} = -J \cdot \bm{Z}_r \bm{Z}_{r+1}$};
+
+    % Bottom takeaway (no box border)
+    \node[font=\tiny, text=fblack] at (0, -0.73) {$\bm{H} = \bm{H}_L \otimes \bm{I}_R + \bm{I}_L \otimes \bm{H}_R + \bm{V}$, $\lambda_{\bm{H}}(L) = J$};
+\end{scope}
+
+% =========================================================
+% Panel (b): Purified Gibbs state |Psi_beta>
+% =========================================================
+\begin{scope}[xshift=8.62cm, yshift=1.18cm]
+    \node[font=\footnotesize] at (0, 1.24) {(b) Purified Gibbs state $\ket{\Psi_\beta}$};
+
+    % Region boxes L\bar{L} and R\bar{R}
+    \draw[rounded corners=3pt, fill=fbluebg, draw=fbluelt, line width=0.75pt] (-2.30, -0.46) rectangle (-0.48, 0.72);
+    \draw[rounded corners=3pt, fill=fgreenbg, draw=fgreendk!80, line width=0.75pt] (0.48, -0.46) rectangle (2.30, 0.72);
+    \node[font=\scriptsize, text=fblue] at (-1.39, 0.57) {$L\overline{L}$};
+    \node[font=\scriptsize, text=fgreendk] at (1.39, 0.57) {$R\overline{R}$};
+
+    % Physical / auxiliary layer labels
+    \node[font=\scriptsize, text=fblack] at (-2.52, 0.22) {$\mathcal{H}$};
+    \node[font=\scriptsize, text=fblack] at (-2.52, -0.26) {$\overline{\mathcal{H}}$};
+
+    % Top physical row connections + ellipsis
+    \draw[fblue, line width=0.8pt] (-1.94, 0.22) -- (-1.60, 0.22);
+    \node[font=\scriptsize, text=fblue] at (-1.40, 0.22) {$\cdots$};
+    \draw[fblue, line width=0.8pt] (-1.20, 0.22) -- (-0.86, 0.22);
+
+    \draw[fgreendk, line width=0.8pt] (0.86, 0.22) -- (1.20, 0.22);
+    \node[font=\scriptsize, text=fgreendk] at (1.40, 0.22) {$\cdots$};
+    \draw[fgreendk, line width=0.8pt] (1.60, 0.22) -- (1.94, 0.22);
+
+    % Bottom auxiliary row connections + ellipsis
+    \draw[fbluelt, line width=0.65pt] (-1.94, -0.26) -- (-1.60, -0.26);
+    \node[font=\scriptsize, text=fbluelt] at (-1.40, -0.26) {$\cdots$};
+    \draw[fbluelt, line width=0.65pt] (-1.20, -0.26) -- (-0.86, -0.26);
+
+    \draw[fgreendk!80, line width=0.65pt] (0.86, -0.26) -- (1.20, -0.26);
+    \node[font=\scriptsize, text=fgreendk!80] at (1.40, -0.26) {$\cdots$};
+    \draw[fgreendk!80, line width=0.65pt] (1.60, -0.26) -- (1.94, -0.26);
+
+    % Dotted vertical pairing lines
+    \foreach \x in {-1.94, -0.86} {
+        \draw[fblue, densely dotted, line width=0.75pt] (\x, -0.26) -- (\x, 0.22);
+    }
+    \foreach \x in {0.86, 1.94} {
+        \draw[fgreendk, densely dotted, line width=0.75pt] (\x, -0.26) -- (\x, 0.22);
+    }
+
+    % Crossing bond ONLY on top physical row
+    \draw[fred, line width=1.45pt] (-0.86, 0.22) -- (0.86, 0.22);
+
+    % Site markers
+    \node[qfillB] at (-1.94, 0.22) {};
+    \node[qfillB] at (-0.86, 0.22) {};
+    \node[qfillG] at (0.86, 0.22) {};
+    \node[qfillG] at (1.94, 0.22) {};
+    \node[qholB] at (-1.94, -0.26) {};
+    \node[qholB] at (-0.86, -0.26) {};
+    \node[qholG] at (0.86, -0.26) {};
+    \node[qholG] at (1.94, -0.26) {};
+
+    % Index labels cleanly above top markers (separated from centered L\bar{L}, R\bar{R})
+    \node[font=\scriptsize, text=fblue] at (-1.94, 0.41) {$1$};
+    \node[font=\scriptsize, text=fblue] at (-0.86, 0.41) {$r$};
+    \node[font=\scriptsize, text=fgreendk] at (0.86, 0.41) {$r{+}1$};
+    \node[font=\scriptsize, text=fgreendk] at (1.94, 0.41) {$n$};
+
+    % Dashed bipartition cut + labels
+    \draw[fred, densely dashed, line width=0.9pt] (0, -0.52) -- (0, 0.79);
+    \node[font=\scriptsize, text=fred] at (0, 0.94) {$L\overline{L} \mid R\overline{R}$};
+    \node[font=\scriptsize, text=fred, fill=white, inner sep=0.8pt] at (0, 0.41) {$\bm{V}$};
+    \node[font=\scriptsize, text=fgraymid, fill=white, inner sep=0.6pt, align=center] at (0, -0.26) {no\\[-2.5pt]bond};
+
+    % Bottom takeaway (no box border)
+    \node[font=\scriptsize, text=fblack] at (0, -0.73) {$\ket{\Psi_\beta} \propto \mathrm{vec}(e^{-\beta \cdot \bm{H}/2})$,\ \ $\bm{V} = 0 \Rightarrow S_\alpha = 0$};
+\end{scope}
+
+% =========================================================
+% Panel (c): Renyi-order bounds on Example 1 (pgfplots)
+% =========================================================
+\begin{axis}[
+    f4p,
+    at={(12.34cm, 0.80cm)},
+    anchor=south west,
+    scale only axis,
+    width=4.68cm,
+    height=1.12cm,
+    xmin=0, xmax=1,
+    ymin=0, ymax=4.4,
+    xtick={0, 0.333333, 0.5, 0.666667, 0.833333, 1.0},
+    xticklabels={$0$, $1/2$, $1$, $2$, $5$, $\infty$},
+    ytick={0, 1, 2, 3, 4},
+    xlabel={R\'enyi order $\alpha$},
+    ylabel={Bound $/ (\beta \cdot J)$},
+    xlabel style={yshift=3.5pt},
+    ylabel style={yshift=-2pt},
+    title={(c) R\'enyi-order bounds on Example~1},
+    title style={yshift=0.5pt},
+]
+    % Divergent region 0 < alpha < 1/2
+    \fill[black!5] (axis cs:0, 0) rectangle (axis cs:0.333333, 4.4);
+    \draw[fblack, densely dashed, line width=0.9pt] (axis cs:0.333333, 0) -- (axis cs:0.333333, 4.4);
+
+    % Cor. 1 constant line: 2*beta*J
+    \addplot[fblue, line width=1.4pt, domain=0.333333:1.0, samples=2] {2};
+
+    % Thm. 2 smooth parametric curve: alpha/(alpha-1) * beta * J
+    \addplot[fred, line width=1.4pt, domain=1.294:12, samples=120, variable=\a] ({\a/(1+\a)}, {\a/(\a-1)});
+    \addplot[fred, line width=1.4pt, domain=12:400, samples=40, variable=\a, forget plot] ({\a/(1+\a)}, {\a/(\a-1)});
+
+    % Dotted asymptote at beta*J
+    \draw[fred, densely dotted, line width=0.9pt] (axis cs:0.52, 1) -- (axis cs:1.0, 1);
+
+    % Gold crossover marker at alpha = 2 (u = 2/3, y = 2)
+    \addplot[only marks, mark=*, mark size=2.2pt, mark options={fill=fgold, draw=fblack, line width=0.65pt}, forget plot] coordinates {(0.666667, 2)};
+
+    % Annotations (zero overlap)
+    \node[font=\tiny, text=fgraydk, align=center] at (axis cs:0.167, 1.95) {Diverges\\[-1.5pt](Theorem~4)};
+    \node[font=\tiny, text=fblack, anchor=east] at (axis cs:0.315, 3.85) {$\alpha{=}1/2$};
+    \node[font=\tiny, text=fblue, anchor=south west] at (axis cs:0.355, 2.08) {Corollary~1};
+    \node[font=\tiny, text=fred, anchor=west] at (axis cs:0.57, 3.85) {Theorem~2};
+    \node[font=\tiny, text=fblack, align=right, anchor=east] (tn) at (axis cs:0.99, 2.95) {Theorem~2\\[-1pt]tighter for $\alpha{>}2$};
+    \draw[->, fblack, line width=0.55pt] (tn.south west) -- (axis cs:0.678, 2.10);
+    \node[font=\tiny, text=fred, anchor=base east, inner sep=0.5pt] at (axis cs:0.99, 0.25) {Asymptote $1$ at $\alpha{=}\infty$};
+\end{axis}
+\end{tikzpicture}

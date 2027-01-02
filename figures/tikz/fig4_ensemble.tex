@@ -1,0 +1,124 @@
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={
+        group size=3 by 1,
+        horizontal sep=1.30cm,
+    },
+    f4p,
+    scale only axis,
+    width=4.22cm,
+    height=2.08cm,
+    xlabel style={yshift=2pt},
+    ylabel style={yshift=-2pt},
+    title style={yshift=0pt},
+]
+% --- Panel (a): 500 random systems ---
+\nextgroupplot[
+    xmode=log,
+    ymode=log,
+    xmin=0.06, xmax=5.8,
+    ymin=0.025, ymax=2800,
+    ytick={0.1, 1, 10, 100, 1000},
+    xlabel={Exact R\'enyi entropy $S_{1/2}$},
+    ylabel={Upper bound},
+    title={(a) $500$ random graphs ($0/500$ violations)},
+    legend pos=north west,
+    legend style={xshift=1pt, yshift=1pt, row sep=-1.5pt},
+]
+    \addplot[only marks, mark=*, mark size=0.65pt, color=fgraymid, opacity=0.38, mark options={fill=fgraymid, draw=none}] table[x=exact, y=basis, col sep=comma] {figures/data/fig3_c.csv};
+    \addlegendentry{Basis (Corollary~2)}
+    \addplot[only marks, mark=*, mark size=0.68pt, color=fblue, opacity=0.65, mark options={fill=fblue, draw=none}] table[x=exact, y=ours, col sep=comma] {figures/data/fig3_c.csv};
+    \addlegendentry{Ours (Corollary~1)}
+    \addplot[fblack, solid, line width=1.0pt, domain=0.08:5.2, samples=2, forget plot] {x};
+    \addplot[fgraydk, dashed, line width=0.9pt, domain=0.08:5.2, samples=2, forget plot] {2*x};
+    \node[font=\scriptsize, text=fblack, anchor=north west] at (axis cs:2.2, 1.35) {$y = x$};
+    \node[font=\tiny, text=fgraydk, anchor=south east, inner sep=0.6pt, fill=white, fill opacity=0.88, text opacity=1] at (axis cs:4.9, 17.5) {$y = 2 \cdot x$};
+    \draw[->, fgraydk, line width=0.5pt] (axis cs:4.3, 15.8) -- (axis cs:4.3, 9.2);
+
+% --- Panel (b): Tightness by topology (exact log-y boxes + outlier fliers) ---
+\nextgroupplot[
+    ymode=log,
+    xmin=-0.55, xmax=4.55,
+    ymin=0.82, ymax=280,
+    xtick={0, 1, 2, 3, 4},
+    xticklabels={1D Chain, 2D Grid, Tree, 3-Regular, Erd\H{o}s--R\'enyi},
+    xticklabel style={rotate=22, anchor=east, yshift=1pt},
+    ytick={1, 10, 100},
+    ylabel={Ratio to exact $S_{1/2}$},
+    title={(b) Tightness by topology (with outliers)},
+    legend image code/.code={
+        \draw[#1] (0cm,-0.08cm) rectangle (0.30cm,0.08cm);
+    },
+    legend pos=north west,
+    legend style={xshift=1pt, yshift=1pt, row sep=-1pt, font=\tiny},
+]
+    \draw[fblack, dashed, line width=0.75pt] (axis cs:-0.55, 1.0) -- (axis cs:4.55, 1.0);
+    \addlegendimage{fill=fblue, draw=black, line width=0.6pt}
+    \addlegendentry{Ours, Corollary~1 (median $1.82{\times}$)}
+    \addlegendimage{fill=fneutral, postaction={pattern=north east lines, pattern color=black!70}, draw=black, line width=0.6pt}
+    \addlegendentry{Basis, Corollary~2 (median $11.06{\times}$)}
+
+    % Ours (offset -0.16)
+    \draw[fblack, line width=0.65pt] (axis cs:-0.16,1.019324) -- (axis cs:-0.16,1.287989) (axis cs:-0.16,2.044650) -- (axis cs:-0.16,3.164473) (axis cs:-0.23,1.019324) -- (axis cs:-0.09,1.019324) (axis cs:-0.23,3.164473) -- (axis cs:-0.09,3.164473);
+    \draw[fill=fblue, draw=black, line width=0.65pt] (axis cs:-0.29,1.287989) rectangle (axis cs:-0.03,2.044650);
+    \draw[white, line width=0.85pt] (axis cs:-0.29,1.624093) -- (axis cs:-0.03,1.624093);
+    \draw[fblack, line width=0.65pt] (axis cs:0.84,1.051583) -- (axis cs:0.84,1.335144) (axis cs:0.84,2.116565) -- (axis cs:0.84,3.245746) (axis cs:0.77,1.051583) -- (axis cs:0.91,1.051583) (axis cs:0.77,3.245746) -- (axis cs:0.91,3.245746);
+    \draw[fill=fblue, draw=black, line width=0.65pt] (axis cs:0.71,1.335144) rectangle (axis cs:0.97,2.116565);
+    \draw[white, line width=0.85pt] (axis cs:0.71,1.560814) -- (axis cs:0.97,1.560814);
+    \draw[fblack, line width=0.65pt] (axis cs:1.84,1.040463) -- (axis cs:1.84,1.260803) (axis cs:1.84,2.020736) -- (axis cs:1.84,3.035957) (axis cs:1.77,1.040463) -- (axis cs:1.91,1.040463) (axis cs:1.77,3.035957) -- (axis cs:1.91,3.035957);
+    \draw[fill=fblue, draw=black, line width=0.65pt] (axis cs:1.71,1.260803) rectangle (axis cs:1.97,2.020736);
+    \draw[white, line width=0.85pt] (axis cs:1.71,1.569787) -- (axis cs:1.97,1.569787);
+    \draw[fblack, line width=0.65pt] (axis cs:2.84,1.083619) -- (axis cs:2.84,1.507607) (axis cs:2.84,2.456195) -- (axis cs:2.84,3.733944) (axis cs:2.77,1.083619) -- (axis cs:2.91,1.083619) (axis cs:2.77,3.733944) -- (axis cs:2.91,3.733944);
+    \draw[fill=fblue, draw=black, line width=0.65pt] (axis cs:2.71,1.507607) rectangle (axis cs:2.97,2.456195);
+    \draw[white, line width=0.85pt] (axis cs:2.71,1.977555) -- (axis cs:2.97,1.977555);
+    \draw[fblack, line width=0.65pt] (axis cs:3.84,1.287240) -- (axis cs:3.84,2.066185) (axis cs:3.84,3.444995) -- (axis cs:3.84,5.260625) (axis cs:3.77,1.287240) -- (axis cs:3.91,1.287240) (axis cs:3.77,5.260625) -- (axis cs:3.91,5.260625);
+    \draw[fill=fblue, draw=black, line width=0.65pt] (axis cs:3.71,2.066185) rectangle (axis cs:3.97,3.444995);
+    \draw[white, line width=0.85pt] (axis cs:3.71,2.667326) -- (axis cs:3.97,2.667326);
+    % Basis (offset +0.16)
+    \draw[fblack, line width=0.65pt] (axis cs:0.16,5.487725) -- (axis cs:0.16,7.381772) (axis cs:0.16,12.562083) -- (axis cs:0.16,19.339080) (axis cs:0.09,5.487725) -- (axis cs:0.23,5.487725) (axis cs:0.09,19.339080) -- (axis cs:0.23,19.339080);
+    \draw[fill=fneutral, postaction={pattern=north east lines, pattern color=black!70}, draw=black, line width=0.65pt] (axis cs:0.03,7.381772) rectangle (axis cs:0.29,12.562083);
+    \draw[fblack, line width=0.85pt] (axis cs:0.03,9.714221) -- (axis cs:0.29,9.714221);
+    \draw[fblack, line width=0.65pt] (axis cs:1.16,5.560894) -- (axis cs:1.16,7.584256) (axis cs:1.16,12.772589) -- (axis cs:1.16,20.422870) (axis cs:1.09,5.560894) -- (axis cs:1.23,5.560894) (axis cs:1.09,20.422870) -- (axis cs:1.23,20.422870);
+    \draw[fill=fneutral, postaction={pattern=north east lines, pattern color=black!70}, draw=black, line width=0.65pt] (axis cs:1.03,7.584256) rectangle (axis cs:1.29,12.772589);
+    \draw[fblack, line width=0.85pt] (axis cs:1.03,9.312762) -- (axis cs:1.29,9.312762);
+    \draw[fblack, line width=0.65pt] (axis cs:2.16,5.711759) -- (axis cs:2.16,7.455452) (axis cs:2.16,12.218624) -- (axis cs:2.16,18.854405) (axis cs:2.09,5.711759) -- (axis cs:2.23,5.711759) (axis cs:2.09,18.854405) -- (axis cs:2.23,18.854405);
+    \draw[fill=fneutral, postaction={pattern=north east lines, pattern color=black!70}, draw=black, line width=0.65pt] (axis cs:2.03,7.455452) rectangle (axis cs:2.29,12.218624);
+    \draw[fblack, line width=0.85pt] (axis cs:2.03,9.350146) -- (axis cs:2.29,9.350146);
+    \draw[fblack, line width=0.65pt] (axis cs:3.16,6.265827) -- (axis cs:3.16,8.522579) (axis cs:3.16,14.534437) -- (axis cs:3.16,22.738127) (axis cs:3.09,6.265827) -- (axis cs:3.23,6.265827) (axis cs:3.09,22.738127) -- (axis cs:3.23,22.738127);
+    \draw[fill=fneutral, postaction={pattern=north east lines, pattern color=black!70}, draw=black, line width=0.65pt] (axis cs:3.03,8.522579) rectangle (axis cs:3.29,14.534437);
+    \draw[fblack, line width=0.85pt] (axis cs:3.03,11.478069) -- (axis cs:3.29,11.478069);
+    \draw[fblack, line width=0.65pt] (axis cs:4.16,7.133530) -- (axis cs:4.16,12.380831) (axis cs:4.16,20.971816) -- (axis cs:4.16,32.981450) (axis cs:4.09,7.133530) -- (axis cs:4.23,7.133530) (axis cs:4.09,32.981450) -- (axis cs:4.23,32.981450);
+    \draw[fill=fneutral, postaction={pattern=north east lines, pattern color=black!70}, draw=black, line width=0.65pt] (axis cs:4.03,12.380831) rectangle (axis cs:4.29,20.971816);
+    \draw[fblack, line width=0.85pt] (axis cs:4.03,16.022672) -- (axis cs:4.29,16.022672);
+
+    % Outlier fliers (outside 1.5 IQR whiskers)
+    \addplot[only marks, mark=o, mark size=0.95pt, color=fblue, line width=0.45pt, forget plot] coordinates {(-0.160,3.394993) (-0.160,3.229566) (-0.160,3.279461) (-0.160,4.540735) (0.840,3.723046) (0.840,3.312989) (0.840,3.780236) (0.840,3.568052) (1.840,3.385098) (1.840,3.186454) (1.840,3.878530) (1.840,4.176455) (1.840,4.139631) (1.840,4.034599) (2.840,4.348312) (2.840,4.117910) (3.840,5.973815)};
+    \addplot[only marks, mark=o, mark size=0.95pt, color=fgraydk, line width=0.45pt, forget plot] coordinates {(0.160,20.555214) (0.160,22.217461) (0.160,26.898826) (1.160,21.965901) (1.160,23.347166) (2.160,20.426272) (2.160,24.162254) (2.160,27.317321) (2.160,22.543601) (2.160,22.583410) (2.160,27.113902) (3.160,27.544127) (3.160,25.445188) (4.160,36.231773)};
+
+% --- Panel (c): Random-graph scaling vs n at fixed beta = 0.8 (75 graphs per n) ---
+\nextgroupplot[
+    xmin=5.4, xmax=12.6,
+    ymin=0, ymax=15.2,
+    xtick={6, 8, 10, 12},
+    ytick={0, 4, 8, 12},
+    xlabel={Number of qubits $n$},
+    ylabel={Ratio to exact $S_{1/2}$},
+    title={(c) Random-graph scaling ($\beta{=}0.8$)},
+    legend pos=north west,
+    legend style={xshift=1pt, yshift=1pt, row sep=-1pt},
+    legend image post style={scale=0.72},
+]
+    \draw[fblack, densely dotted, line width=0.8pt] (axis cs:5.4, 1.0) -- (axis cs:12.6, 1.0);
+    \addplot[name path=b_hi, draw=none, forget plot] table[x=n, y=basis_q75, col sep=comma] {figures/data/fig4_c_r6.csv};
+    \addplot[name path=b_lo, draw=none, forget plot] table[x=n, y=basis_q25, col sep=comma] {figures/data/fig4_c_r6.csv};
+    \addplot[fgraymid, opacity=0.22, forget plot] fill between[of=b_hi and b_lo];
+    \addplot[fgraydk, dashed, line width=1.3pt, mark=square*, mark size=1.45pt, mark options={fill=fgraydk}] table[x=n, y=basis_med, col sep=comma] {figures/data/fig4_c_r6.csv};
+    \addlegendentry{Basis, Corollary~2 (median, quartiles)}
+
+    \addplot[name path=o_hi, draw=none, forget plot] table[x=n, y=ours_q75, col sep=comma] {figures/data/fig4_c_r6.csv};
+    \addplot[name path=o_lo, draw=none, forget plot] table[x=n, y=ours_q25, col sep=comma] {figures/data/fig4_c_r6.csv};
+    \addplot[fblue, opacity=0.22, forget plot] fill between[of=o_hi and o_lo];
+    \addplot[fblue, solid, line width=1.35pt, mark=*, mark size=1.55pt, mark options={fill=fblue}] table[x=n, y=ours_med, col sep=comma] {figures/data/fig4_c_r6.csv};
+    \addlegendentry{Ours, Corollary~1 (median, quartiles)}
+\end{groupplot}
+\end{tikzpicture}
